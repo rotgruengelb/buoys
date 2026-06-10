@@ -1,37 +1,19 @@
 package net.rotgruengelb.buoys.datagen;
 
-import com.google.gson.TypeAdapterFactory;
-import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.fabricmc.fabric.api.tag.FabricTagKey;
-import net.minecraft.block.Block;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.registry.tag.TagKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.rotgruengelb.buoys.block.BuoyBlocks;
 import net.rotgruengelb.buoys.util.BuoyTags;
 
-import java.util.ArrayList;
 import java.util.List;
 
-public class BuoyDataGenerator implements DataGeneratorEntrypoint {
+public class BuoyDataGenerator {
 	public static List<Block> BUOYS = null;
 	public static List<Block> CHAIN_BUOYS = null;
 	public static List<Item> DYES = null;
 	public static List<TagKey<?>> TAGS = null;
-
-	@Override
-	public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
-		createDatagenLists();
-		FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
-
-		pack.addProvider(ModBlockTagProvider::new);
-		pack.addProvider(ModItemTagProvider::new);
-		pack.addProvider(ModModelProvider::new);
-		pack.addProvider(ModLootTableProvider::new);
-		pack.addProvider(ModRecipeProvider::new);
-		pack.addProvider(ModLanguageProvider::new);
-	}
 
 	public static void createDatagenLists() {
 		TAGS = List.of(
@@ -96,14 +78,5 @@ public class BuoyDataGenerator implements DataGeneratorEntrypoint {
 				Items.YELLOW_DYE,
 				Items.WHITE_DYE
 		);
-	}
-
-	@SafeVarargs
-	protected static <T> List<T> combineLists(List<T>... lists) {
-		List<T> combined = new ArrayList<>();
-		for (List<T> list : lists) {
-			combined.addAll(list);
-		}
-		return combined;
 	}
 }

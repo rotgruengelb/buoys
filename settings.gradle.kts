@@ -1,23 +1,41 @@
 pluginManagement {
-    repositories {
-        mavenCentral()
-        gradlePluginPortal()
-        maven("https://maven.fabricmc.net/")
-    }
+	repositories {
+		mavenLocal()
+		mavenCentral()
+		gradlePluginPortal()
+		maven("https://maven.fabricmc.net/") { name = "Fabric" }
+		maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
+		maven("https://maven.kikugie.dev/snapshots") { name = "KikuGie Snapshots" }
+		maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
+		maven("https://maven.parchmentmc.org") { name = "ParchmentMC" }
+	}
+	includeBuild("build-logic")
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.5"
+	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+	id("dev.kikugie.stonecutter") version "0.9.2"
 }
 
 stonecutter {
-    kotlinController = true
-    centralScript = "build.gradle.kts"
+	create(rootProject) {
+		fun match(version: String, vararg loaders: String) =
+			loaders.forEach { version("$version-$it", version).buildscript = getBuildscript(it, version) }
 
-    shared {
-        versions("1.21.1")
-    }
-    create(rootProject)
+		match("26.1.2", "fabric")
+		match("1.21.1", "fabric")
+
+		vcsVersion = "1.21.1-fabric"
+	}
 }
 
-rootProject.name = "Buoys"
+private fun getBuildscript(loader: String, version: String): String {
+	if (loader == "fabric") {
+		return if (version.startsWith("1.")) {
+			"build.fabric-o.gradle.kts"
+		} else {
+			"build.fabric-m.gradle.kts"
+		}
+	}
+	return "build.$loader.gradle.kts"
+}

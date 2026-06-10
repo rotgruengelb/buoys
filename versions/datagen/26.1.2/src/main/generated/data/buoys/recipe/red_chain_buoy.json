@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "chain_buoy",
+  "key": {
+    "-": "#c:chains",
+    "O": "minecraft:red_dye",
+    "_": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "-_O",
+    " _O"
+  ],
+  "result": {
+    "count": 4,
+    "id": "buoys:red_chain_buoy"
+  }
+}

@@ -1,35 +1,44 @@
+@file:OptIn(dev.kikugie.stonecutter.StonecutterExperimentalAPI::class)
+
 plugins {
-    id("dev.kikugie.stonecutter")
-    id("fabric-loom") version "1.9-SNAPSHOT" apply false
-    //id("dev.kikugie.j52j") version "1.0.2" apply false // Enables asset processing by writing json5 files
-    //id("me.modmuss50.mod-publish-plugin") version "0.7.+" apply false // Publishes builds to hosting websites
+	alias(libs.plugins.stonecutter)
+	alias(libs.plugins.dotenv)
+	alias(libs.plugins.fabric.loom).apply(false)
+	alias(libs.plugins.fabric.loom.remap).apply(false)
+	alias(libs.plugins.neoforged.moddev).apply(false)
+	alias(libs.plugins.jsonlang.postprocess).apply(false)
+	alias(libs.plugins.mod.publish.plugin).apply(false)
+	alias(libs.plugins.kotlin.jvm).apply(false)
+	alias(libs.plugins.devtools.ksp).apply(false)
+	alias(libs.plugins.fletching.table).apply(false)
+	alias(libs.plugins.legacyforge.moddev).apply(false)
 }
-stonecutter active "1.21.1" /* [SC] DO NOT EDIT */
 
-// Builds every version into `build/libs/{mod.version}/`
-stonecutter registerChiseled tasks.register("chiseledBuild", stonecutter.chiseled) {
-    group = "project"
-    ofTask("buildAndCollect")
+stonecutter active file(".sc_active_version")
+
+tasks.register("runActiveClient") {
+	group = "stonecutter"
+	description = "Run client of the active Stonecutter version"
+	dependsOn(stonecutter.current!!.project + ":runClient")
 }
 
-/*
-// Publishes every version
-stonecutter registerChiseled tasks.register("chiseledPublishMods", stonecutter.chiseled) {
-    group = "project"
-    ofTask("publishMods")
+tasks.register("runActiveServer") {
+	group = "stonecutter"
+	description = "Run server of the active Stonecutter version"
+	dependsOn(stonecutter.current!!.project + ":runServer")
 }
-*/
 
 stonecutter parameters {
-    /*
-    See src/main/java/com/example/TemplateMod.java
-    and https://stonecutter.kikugie.dev/
-    */
-    // Swaps replace the scope with a predefined value
-    swap("mod_version", "\"${property("mod.version")}\";")
-    // Constants add variables available in conditions
-    const("release", property("mod.id") != "template")
-    // Dependencies add targets to check versions against
-    // Using `node.property()` in this block gets the versioned property
-    dependency("fapi", node!!.property("deps.fabric_api").toString())
+	constants.match(current.project.substringAfterLast('-'), "fabric", "neoforge", "forge")
+	swaps["mod_version"] = "\"${properties.get<String>("mod.version")}\";"
+	swaps["mod_id"] = "\"${properties.get<String>("mod.id")}\";"
+	swaps["mod_name"] = "\"${properties.get<String>("mod.name")}\";"
+	swaps["mod_group"] = "\"${properties.get<String>("mod.group")}\";"
+	swaps["minecraft"] = "\"${current.version}\";"
+	constants["release"] = properties.get<String>("mod.id") != "modtemplate"
+}
+
+for (version in stonecutter.versions.map { it.version }.distinct()) tasks.register("publish$version") {
+	group = "publishing"
+	dependsOn(stonecutter.tasks.named("publishMods") { metadata.version == version })
 }

@@ -1,13 +1,13 @@
 package net.rotgruengelb.buoys.util;
 
-import net.minecraft.state.property.EnumProperty;
-import net.minecraft.util.StringIdentifiable;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 public class BuoyProperties {
 
-	public static final EnumProperty<ChainBuoyState> CHAIN_BUOY_STATE = EnumProperty.of("chain_buoy_state", ChainBuoyState.class);
+	public static final EnumProperty<ChainBuoyState> CHAIN_BUOY_STATE = EnumProperty.create("chain_buoy_state", ChainBuoyState.class);
 
-	public enum ChainBuoyState implements StringIdentifiable {
+	public enum ChainBuoyState implements StringRepresentable {
 		UPPER,
 		LOWER,
 		LOWER_CHAIN_N,
@@ -15,18 +15,14 @@ public class BuoyProperties {
 		LOWER_CHAIN_SE,
 		LOWER_CHAIN_SW;
 
-		private final String name;
-
-		ChainBuoyState() {
-			this.name = this.name().toLowerCase();
-		}
+		private final String name = name().toLowerCase();
 
 		public boolean isLower() {
 			return this != UPPER;
 		}
 
 		@Override
-		public String asString() {
+		public String getSerializedName() {
 			return name;
 		}
 	}

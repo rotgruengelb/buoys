@@ -1,10 +1,10 @@
 package net.rotgruengelb.buoys.util;
 
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.sound.BlockSoundGroup;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.Identifier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.SoundType;
 import net.rotgruengelb.buoys.Buoys;
 
 public class BuoySounds {
@@ -16,11 +16,11 @@ public class BuoySounds {
 	public static final SoundEvent BUOY_BLOCK_FALL = registerSoundEvent("buoy_block_fall");
 
 	private static SoundEvent registerSoundEvent(String name) {
-		Identifier id = Buoys.id( name);
-		return Registry.register(Registries.SOUND_EVENT, id, SoundEvent.of(id));
+		Identifier id = Buoys.id(name);
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
 	}
 
 	public static class ModSoundGroups {
-		public static final BlockSoundGroup BUOY_BLOCK_SOUNDS = new BlockSoundGroup(1f, 1f, BUOY_BLOCK_BREAK, BUOY_BLOCK_STEP, BUOY_BLOCK_PLACE, BUOY_BLOCK_HIT, BUOY_BLOCK_FALL);
+		public static final SoundType BUOY_BLOCK_SOUNDS = new SoundType(1f, 1f, BUOY_BLOCK_BREAK, BUOY_BLOCK_STEP, BUOY_BLOCK_PLACE, BUOY_BLOCK_HIT, BUOY_BLOCK_FALL);
 	}
 }
