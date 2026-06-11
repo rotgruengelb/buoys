@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.rotgruengelb.buoys.Buoys;
-import net.rotgruengelb.buoys.datagen.BuoyDataGenerator;
+import net.rotgruengelb.buoys.block.BuoyBlocks;
 import net.rotgruengelb.buoys.util.BuoyProperties;
 import net.rotgruengelb.buoys.util.BuoyProperties.ChainBuoyState;
 import org.jetbrains.annotations.Nullable;
@@ -115,10 +115,10 @@ public class ModModelProvider {
 
 		@Override
 		public void generateBlockStateModels(net.minecraft.data.models.BlockModelGenerators generator) {
-			for (Block block : BuoyDataGenerator.BUOYS) {
+			for (Block block : BuoyBlocks.BUOYS) {
 				generator.blockStateOutput.accept(createBuoyBlockState(block, BUOY.create(block, generator.modelOutput), null));
 			}
-			for (Block block : BuoyDataGenerator.CHAIN_BUOYS) {
+			for (Block block : BuoyBlocks.CHAIN_BUOYS) {
 				generator.blockStateOutput.accept(createChainBuoyBlockState(block,
 						CHAIN_BUOY.create(block, generator.modelOutput),
 						CHAIN_BUOY_STRAIGHT_CHAIN.create(block, generator.modelOutput),
@@ -197,10 +197,10 @@ public class ModModelProvider {
 
 		@Override
 		public void generateBlockStateModels(net.minecraft.client.data.models.BlockModelGenerators generator) {
-			for (Block block : BuoyDataGenerator.BUOYS) {
+			for (Block block : BuoyBlocks.BUOYS) {
 				generator.blockStateOutput.accept(createBuoyBlockState(block, BUOY.create(block, generator.modelOutput), null));
 			}
-			for (Block block : BuoyDataGenerator.CHAIN_BUOYS) {
+			for (Block block : BuoyBlocks.CHAIN_BUOYS) {
 				generator.blockStateOutput.accept(createChainBuoyBlockState(block,
 						CHAIN_BUOY.create(block, generator.modelOutput),
 						CHAIN_BUOY_STRAIGHT_CHAIN.create(block, generator.modelOutput),

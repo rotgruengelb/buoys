@@ -1,7 +1,6 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"particle": "buoys:block/buoy",
 		"top": "buoys:block/buoy"
 	},
 	"elements": [

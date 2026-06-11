@@ -2,7 +2,7 @@ package net.rotgruengelb.buoys.platform.fabric.datagen;
 
 //? fabric && != 1.19.2 {
 
-import net.rotgruengelb.buoys.datagen.BuoyDataGenerator;
+import net.rotgruengelb.buoys.block.BuoyBlocks;
 import net.rotgruengelb.buoys.util.BuoyTags;
 
 public class ModBlockTagProvider {
@@ -15,12 +15,12 @@ public class ModBlockTagProvider {
 		@Override
 		protected void addTags(net.minecraft.core.HolderLookup.Provider wrapperLookup) {
 			var buysTagBuilder = this.getOrCreateTagBuilder(BuoyTags.Blocks.BUOYS);
-			for (net.minecraft.world.level.block.Block block : BuoyDataGenerator.BUOYS) {
+			for (net.minecraft.world.level.block.Block block : BuoyBlocks.BUOYS) {
 				buysTagBuilder.add(block);
 			}
 
 			var chainBuysTagBuilder = this.getOrCreateTagBuilder(BuoyTags.Blocks.CHAIN_BUOYS);
-			for (net.minecraft.world.level.block.Block block : BuoyDataGenerator.CHAIN_BUOYS) {
+			for (net.minecraft.world.level.block.Block block : BuoyBlocks.CHAIN_BUOYS) {
 				chainBuysTagBuilder.add(block);
 			}
 
@@ -38,12 +38,12 @@ public class ModBlockTagProvider {
 		@Override
 		protected void addTags(net.minecraft.core.HolderLookup.Provider wrapperLookup) {
 			var buysTagBuilder = this.tag(BuoyTags.Blocks.BUOYS);
-			for (net.minecraft.world.level.block.Block block : BuoyDataGenerator.BUOYS) {
+			for (net.minecraft.world.level.block.Block block : BuoyBlocks.BUOYS) {
 				buysTagBuilder.add(block);
 			}
 
 			var chainBuysTagBuilder = this.tag(BuoyTags.Blocks.CHAIN_BUOYS);
-			for (net.minecraft.world.level.block.Block block : BuoyDataGenerator.CHAIN_BUOYS) {
+			for (net.minecraft.world.level.block.Block block : BuoyBlocks.CHAIN_BUOYS) {
 				chainBuysTagBuilder.add(block);
 			}
 

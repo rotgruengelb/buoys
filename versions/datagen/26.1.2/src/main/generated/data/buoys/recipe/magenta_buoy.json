@@ -4,7 +4,7 @@
   "group": "buoy",
   "key": {
     ".": "minecraft:iron_nugget",
-    "O": "minecraft:magenta_dye",
+    "O": "minecraft:yellow_dye",
     "_": "#minecraft:wooden_slabs"
   },
   "pattern": [

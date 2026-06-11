@@ -4,7 +4,7 @@
   "group": "chain_buoy",
   "key": {
     "-": "#c:chains",
-    "O": "minecraft:gray_dye",
+    "O": "minecraft:brown_dye",
     "_": "#minecraft:wooden_slabs"
   },
   "pattern": [

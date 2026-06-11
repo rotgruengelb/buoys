@@ -1,6 +1,6 @@
 {
   "parent": "buoys:block/chain_buoy",
   "textures": {
-    "texture": "buoys:cyan_buoy"
+    "texture": "buoys:block/cyan_buoy"
   }
 }

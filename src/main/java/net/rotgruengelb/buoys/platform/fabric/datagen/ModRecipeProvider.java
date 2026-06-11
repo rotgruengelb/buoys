@@ -14,13 +14,13 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.rotgruengelb.buoys.Buoys;
-import net.rotgruengelb.buoys.datagen.BuoyDataGenerator;
+import net.rotgruengelb.buoys.block.BuoyBlock;
+import net.rotgruengelb.buoys.block.BuoyBlocks;
 import org.jetbrains.annotations.NotNull;
 
 //? if 1.21.1
@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
+
+	public static List<Item> DYES = List.of(Items.BLACK_DYE, Items.BLUE_DYE, Items.BROWN_DYE, Items.CYAN_DYE, Items.GRAY_DYE, Items.GREEN_DYE, Items.LIGHT_BLUE_DYE, Items.LIGHT_GRAY_DYE, Items.LIME_DYE, Items.MAGENTA_DYE, Items.ORANGE_DYE, Items.PINK_DYE, Items.PURPLE_DYE, Items.RED_DYE, Items.YELLOW_DYE, Items.WHITE_DYE);
 
 	private final CompletableFuture<HolderLookup.Provider> registriesFuture;
 
@@ -67,12 +69,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		@Override
 		public void buildRecipes(RecipeOutput recipeOutput) {
-			List<Item> buoyItems = BuoyDataGenerator.BUOYS.stream().map(Block::asItem).toList();
-			List<Item> chainBuoyItems = BuoyDataGenerator.CHAIN_BUOYS.stream().map(Block::asItem).toList();
-			colorBlockWithDye(recipeOutput, BuoyDataGenerator.DYES, buoyItems, "buoy");
-			colorBlockWithDye(recipeOutput, BuoyDataGenerator.DYES, chainBuoyItems, "chain_buoy");
-			offerBuoyRecipes(recipeOutput, BuoyDataGenerator.DYES, buoyItems);
-			offerChainBuoyRecipes(recipeOutput, BuoyDataGenerator.DYES, chainBuoyItems);
+			List<Item> buoyItems = BuoyBlocks.BUOYS.stream().map(Block::asItem).toList();
+			List<Item> chainBuoyItems = BuoyBlocks.CHAIN_BUOYS.stream().map(Block::asItem).toList();
+			colorBlockWithDye(recipeOutput, DYES, buoyItems, "buoy");
+			colorBlockWithDye(recipeOutput, DYES, chainBuoyItems, "chain_buoy");
+			offerBuoyRecipes(recipeOutput, DYES, buoyItems);
+			offerChainBuoyRecipes(recipeOutput, DYES, chainBuoyItems);
 		}
 		*///? } else {
 		protected IntRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
@@ -81,13 +83,13 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
 		@Override
 		public void buildRecipes() {
-			List<Item> buoyItems = BuoyDataGenerator.BUOYS.stream().map(Block::asItem).toList();
-			List<Item> chainBuoyItems = BuoyDataGenerator.CHAIN_BUOYS.stream().map(Block::asItem).toList();
+			List<Item> buoyItems = BuoyBlocks.BUOYS.stream().map(Block::asItem).toList();
+			List<Item> chainBuoyItems = BuoyBlocks.CHAIN_BUOYS.stream().map(Block::asItem).toList();
 			HolderGetter<Item> items = this.registries.lookupOrThrow(net.minecraft.core.registries.Registries.ITEM);
-			offerDyeableRecipesImpl(items, this.output, BuoyDataGenerator.DYES, buoyItems, "buoy");
-			offerDyeableRecipesImpl(items, this.output, BuoyDataGenerator.DYES, chainBuoyItems, "chain_buoy");
-			offerBuoyRecipes(items, this.output, BuoyDataGenerator.DYES, buoyItems);
-			offerChainBuoyRecipes(items, this.output, BuoyDataGenerator.DYES, chainBuoyItems);
+			offerDyeableRecipesImpl(items, this.output, DYES, buoyItems, "buoy");
+			offerDyeableRecipesImpl(items, this.output, DYES, chainBuoyItems, "chain_buoy");
+			offerBuoyRecipes(items, this.output, DYES, buoyItems);
+			offerChainBuoyRecipes(items, this.output, DYES, chainBuoyItems);
 		}
 		//? }
 
