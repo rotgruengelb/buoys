@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.rotgruengelb.buoys.Buoys;
 import net.rotgruengelb.buoys.util.BuoyProperties;
 import net.rotgruengelb.buoys.util.BuoyProperties.ChainBuoyState;
 import net.rotgruengelb.buoys.util.BuoyTags;
@@ -46,6 +47,7 @@ public class ChainBuoyBlock extends AbstractBuoyBlock {
 					.findFirst()
 					.ifPresent(entry -> blockState.set(defaultBlockState().setValue(STATE, entry.getValue())));
 		}
+		Buoys.LOGGER.info("getStateForPlacement {}", blockState.get());
 		return blockState.get();
 	}
 
